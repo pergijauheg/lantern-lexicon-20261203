@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Lexicon — 7 Lanterns, 21 Words, 3 Curses</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-title">🏮 LANTERN LEXICON</div>
+      <div class="brand-sub">7 lanterns &middot; 21 words &middot; 3 curses a night</div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><span class="stat-label">NIGHT</span><span id="night" class="stat-value">1 / 7</span></div>
+      <div class="stat"><span class="stat-label">SCORE</span><span id="score" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">OIL</span><span id="oil" class="stat-value">12</span></div>
+      <div class="stat"><span class="stat-label">CHAIN</span><span id="chain" class="stat-value">—</span></div>
+    </div>
+    <div id="lanterns" aria-label="Lanterns lit"></div>
+  </header>
+
+  <main id="board">
+    <section id="grid-wrap">
+      <div id="grid" role="grid" aria-label="Letter grid"></div>
+      <div id="wordbar">
+        <div id="current-word" aria-live="polite">Tap letters to spell a word…</div>
+        <div id="word-hint"></div>
+        <div class="word-actions">
+          <button id="btn-submit" type="button">LIGHT IT ⏎</button>
+          <button id="btn-clear" type="button">CLEAR ⌫</button>
+        </div>
+      </div>
+      <div id="feedback" aria-live="polite"></div>
+    </section>
+
+    <aside id="side">
+      <div class="panel" id="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Chain letters</b> — click tiles next to each other (any direction) to spell a word of 3+ letters.</li>
+          <li><b>Light 3 words a night</b> to light that night&rsquo;s lantern. 7 nights = 21 words to win.</li>
+          <li><b>Chain bonus</b> — start a word with the last letter of the last word you found: score &times;2, then &times;3…</li>
+          <li><b>Cursed letters ☠</b> — 3 each night. Using one costs 1 extra oil. Route around them!</li>
+          <li><b>Rare letters</b> J Q X Z earn +20, K earns +10.</li>
+          <li><b>Oil</b> — every word you submit costs 1 oil. Out of oil before 3 words? The night goes dark — retry it.</li>
+        </ol>
+        <p class="controls">Mouse: click tiles &middot; Keyboard: Enter submits, Backspace clears, Esc clears</p>
+      </div>
+      <div class="panel" id="found-panel">
+        <h2>WORDS FOUND <span id="found-count">0 / 3</span></h2>
+        <ul id="found-list"></ul>
+        <div id="curses"><b>TONIGHT&rsquo;S CURSES:</b> <span id="curse-letters"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <h1 id="overlay-title"></h1>
+      <div id="overlay-body"></div>
+      <p id="overlay-prompt"></p>
+      <button id="overlay-btn" type="button"></button>
+    </div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

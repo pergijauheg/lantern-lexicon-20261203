@@ -1,0 +1,112 @@
+/* Lantern Lexicon — night-market lantern look: deep indigo, warm amber light. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #14102a; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f5ead2;
+  min-height: 100vh;
+}
+#app { max-width: 1240px; margin: 0 auto; padding: 8px 20px 10px; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- header ---- */
+#hud {
+  display: flex; align-items: center; gap: 22px;
+  padding: 10px 16px; border: 2px solid #f2b544; border-radius: 14px;
+  background: linear-gradient(180deg, #241b4d, #1a1338);
+}
+.brand-title { font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #ffd76a; }
+.brand-sub { font-size: 12px; color: #c9b8e8; letter-spacing: 1px; }
+.hud-stats { display: flex; gap: 18px; margin-left: auto; }
+.stat { text-align: center; min-width: 74px; }
+.stat-label { display: block; font-size: 11px; letter-spacing: 2px; color: #b7a6dd; }
+.stat-value { display: block; font-size: 22px; font-weight: 800; color: #fff; }
+#lanterns { display: flex; gap: 6px; }
+.lantern {
+  width: 26px; height: 34px; border-radius: 12px 12px 10px 10px;
+  background: #3a2f5e; border: 2px solid #5b4a8a; position: relative;
+}
+.lantern::after {
+  content: ""; position: absolute; left: 8px; right: 8px; top: 5px; height: 8px;
+  border-radius: 4px; background: #241b4d;
+}
+.lantern.lit { background: #ffbf3d; border-color: #ffe9a8; box-shadow: 0 0 14px #ffb52e; }
+.lantern.lit::after { background: #fff3c4; }
+
+/* ---- board ---- */
+#board { display: flex; gap: 16px; margin-top: 10px; align-items: flex-start; }
+#grid-wrap { flex: 0 0 470px; }
+#grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+  background: #1d1540; border: 2px solid #4a3a7d; border-radius: 16px; padding: 10px;
+}
+.tile {
+  aspect-ratio: 1; border: 0; border-radius: 12px; cursor: pointer;
+  font-size: 32px; font-weight: 800; color: #ffe9a8; background: #2c2260;
+  box-shadow: inset 0 -4px 0 #1a1338; position: relative;
+  font-family: inherit;
+}
+.tile:hover { background: #3a2d7d; }
+.tile .mark { position: absolute; top: 2px; right: 6px; font-size: 13px; }
+.tile.cursed { color: #ff9d9d; }
+.tile.cursed .mark { color: #ff5d5d; }
+.tile.rare { color: #8ef0c8; }
+.tile.selected { background: #f2b544; color: #241505; box-shadow: 0 0 0 3px #ffe9a8, 0 0 16px #ffb52e; }
+.tile.selected.cursed { background: #ff7a5c; color: #fff; }
+.tile:disabled { cursor: default; }
+
+#wordbar { margin-top: 8px; background: #1d1540; border: 2px solid #4a3a7d; border-radius: 14px; padding: 8px 14px; }
+#current-word { font-size: 28px; font-weight: 900; letter-spacing: 6px; min-height: 36px; color: #ffd76a; }
+#current-word.empty { font-size: 17px; letter-spacing: 1px; color: #9d8fc4; font-weight: 600; }
+#word-hint { font-size: 14px; color: #c9b8e8; min-height: 20px; margin-top: 2px; }
+.word-actions { display: flex; gap: 10px; margin-top: 8px; }
+.word-actions button {
+  flex: 1; padding: 12px; font-size: 18px; font-weight: 800; border-radius: 10px; border: 0; cursor: pointer;
+  font-family: inherit;
+}
+#btn-submit { background: #f2b544; color: #241505; }
+#btn-submit:hover { background: #ffd76a; }
+#btn-clear { background: #3a2f5e; color: #e8dcff; }
+#feedback { margin-top: 6px; font-size: 15px; font-weight: 700; min-height: 20px; text-align: center; }
+#feedback.good { color: #8ef0c8; }
+#feedback.bad { color: #ff9d9d; }
+#feedback.info { color: #c9b8e8; }
+
+/* ---- side panels ---- */
+#side { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.panel { background: #1d1540; border: 2px solid #4a3a7d; border-radius: 14px; padding: 10px 16px; }
+.panel h2 { margin: 0 0 8px; font-size: 17px; letter-spacing: 2px; color: #ffd76a; }
+#howto ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.45; color: #efe6ff; }
+#howto li { margin-bottom: 5px; }
+#howto .controls { font-size: 13px; color: #9d8fc4; margin: 8px 0 0; }
+#found-list { list-style: none; margin: 0; padding: 0; min-height: 30px; }
+#found-list li {
+  display: inline-block; background: #2c2260; border: 1px solid #f2b544; color: #ffd76a;
+  font-weight: 800; letter-spacing: 2px; border-radius: 8px; padding: 5px 10px; margin: 0 6px 6px 0;
+  font-size: 16px;
+}
+#found-list li .pts { color: #8ef0c8; font-size: 13px; margin-left: 4px; }
+#curses { margin-top: 8px; font-size: 15px; color: #ffb3b3; }
+#curses span { font-size: 20px; font-weight: 900; letter-spacing: 4px; }
+
+/* ---- overlay screens ---- */
+#overlay {
+  position: fixed; inset: 0; background: rgba(10, 6, 26, 0.82);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+#overlay.hidden { display: none; }
+#overlay-card {
+  width: 640px; max-width: 92vw; background: #241b4d; border: 3px solid #f2b544;
+  border-radius: 18px; padding: 28px 34px; text-align: center;
+  box-shadow: 0 0 60px rgba(242, 181, 68, 0.35);
+}
+#overlay-title { margin: 0 0 10px; font-size: 40px; color: #ffd76a; }
+#overlay-body { font-size: 18px; line-height: 1.55; color: #efe6ff; text-align: left; }
+#overlay-body b { color: #ffd76a; }
+#overlay-body .big { font-size: 24px; text-align: center; display: block; margin: 8px 0; }
+#overlay-prompt { font-size: 15px; color: #9d8fc4; margin: 14px 0 0; }
+#overlay-btn {
+  margin-top: 16px; padding: 14px 34px; font-size: 20px; font-weight: 900;
+  background: #f2b544; color: #241505; border: 0; border-radius: 12px; cursor: pointer; font-family: inherit;
+}
+#overlay-btn:hover { background: #ffd76a; }
